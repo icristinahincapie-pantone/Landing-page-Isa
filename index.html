@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Isabel C. Hincapié | UX Researcher & Académica</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fcf8f8",
+                        "surface": "#fcf8f8",
+                        "surface-container-high": "#ebe7e7",
+                        "on-secondary-fixed": "#2b0053",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#5b2f8f",
+                        "surface-container": "#f1eded",
+                        "primary-fixed": "#eedbff",
+                        "surface-container-low": "#f7f3f3",
+                        "tertiary-container": "#402e6b",
+                        "on-secondary-fixed-variant": "#6315ad",
+                        "error": "#ba1a1a",
+                        "outline": "#7c7482",
+                        "tertiary": "#2a1754",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#ddd9d9",
+                        "inverse-on-surface": "#f4f0f0",
+                        "tertiary-fixed": "#e9ddff",
+                        "primary": "#350066",
+                        "surface-variant": "#e5e2e2",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "deep-amethyst": "#4D1F80",
+                        "inverse-primary": "#dab9ff",
+                        "on-tertiary-fixed-variant": "#4e3c7a",
+                        "primary-fixed-dim": "#dab9ff",
+                        "lavender-mist": "#F0E6FF",
+                        "on-primary-fixed": "#2a0053",
+                        "on-secondary-container": "#3e0074",
+                        "paper-white": "#FCF8F8",
+                        "on-primary-container": "#bc8ef4",
+                        "outline-variant": "#cdc3d2",
+                        "on-surface-variant": "#4b4451",
+                        "on-tertiary-fixed": "#220c4c",
+                        "secondary-container": "#b270fe",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e5e2e2",
+                        "on-tertiary-container": "#ad98dd",
+                        "on-background": "#1c1b1c",
+                        "background": "#fcf8f8",
+                        "secondary-fixed": "#efdbff",
+                        "secondary": "#7c38c7",
+                        "ink": "#000000",
+                        "tertiary-fixed-dim": "#d1bcff",
+                        "surface-tint": "#7448a8",
+                        "primary-container": "#4d1f80",
+                        "secondary-fixed-dim": "#dab8ff",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1c1b1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-tablet": "40px",
+                        "section-gap": "160px",
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "margin-desktop": "80px",
+                        "gutter": "32px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-xl-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "headline-xl-mobile": ["36px", { "lineHeight": "44px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-xl": ["80px", { "lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcf8f8;
+            color: #1c1b1c;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .void-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(77, 31, 128, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: #4D1F80;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+        }
+
+        .hover-expand:hover~.custom-cursor {
+            transform: scale(4);
+            opacity: 0.3;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="void-bg">
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-surface/95 dark:bg-surface-dim/95 backdrop-blur-sm border-b border-outline/10 dark:border-outline-variant/10">
+        <div class="flex justify-between items-center px-margin-desktop py-base max-w-container-max mx-auto">
+            <div class="flex items-center gap-4">
+                <div class="overflow-hidden flex items-center"
+                    style="width: clamp(48px, 8vw, 80px); height: clamp(28px, 4vw, 44px);">
+                    <img alt="Isabel C. Hincapié" src="logo.png" class="w-full h-full object-contain object-center"
+                        style="transform: scale(2.0); transform-origin: center center;" />
+                </div>
+                <span
+                    class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary dark:text-inverse-primary">Isabel
+                    C. Hincapié</span>
+            </div>
+            <div class="hidden md:flex items-center gap-gutter">
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-all duration-300"
+                    href="#research">Research</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-all duration-300"
+                    href="#portfolio">Portfolio</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-all duration-300"
+                    href="#methodology">Methodology</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-all duration-300"
+                    href="#teaching">Teaching</a>
+                <a class="bg-deep-amethyst text-white px-8 py-3 font-label-caps text-label-caps hover:bg-primary transition-all scale-95 active:scale-90"
+                    href="#contact">Get in Touch</a>
+            </div>
+            <button class="md:hidden text-primary">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+        class="min-h-screen flex items-center pt-32 px-margin-desktop max-w-container-max mx-auto relative overflow-hidden">
+        <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <div class="md:col-span-8 flex flex-col justify-center reveal-up">
+                <span class="font-label-caps text-label-caps text-deep-amethyst mb-6">INVESTIGACIÓN · DISEÑO ·
+                    ESTRATEGIA</span>
+                <h1 class="font-display-xl text-display-xl-mobile md:text-display-xl text-ink leading-none mb-8">
+                    Donde la <span class="text-deep-amethyst italic">Rigor Académico</span> encuentra la Excelencia en
+                    UX.
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                    Cerrando la brecha entre la investigación profunda del consumidor y el diseño de interfaces de alto
+                    impacto para negocios internacionales.
+                </p>
+                <div class="flex gap-6">
+                    <a class="bg-deep-amethyst text-white px-10 py-5 font-label-caps text-label-caps hover:shadow-xl transition-all"
+                        href="#portfolio">Ver Casos de Éxito</a>
+                    <a class="border border-ink text-ink px-10 py-5 font-label-caps text-label-caps hover:bg-lavender-mist transition-all"
+                        href="#about">Sobre mi Trayectoria</a>
+                </div>
+            </div>
+            <div class="md:col-span-4 relative hidden md:block reveal-up" style="transition-delay: 200ms;">
+                <div class="aspect-[3/4] bg-surface-container-high relative overflow-hidden group">
+                    <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                        data-alt="A professional portrait of a senior UX researcher"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlSz8BANOuUgwfOSomL1gpGazOcQkxdM8zOAogoDZkW1pv6zdlAAQkocR0jwxeJCIBJRFHxqDtP1eXJXCXfT8pJq5FmdgRYKZEEDGMllDWR_tGb6l-GonqajpdcjVXekzomwaxcoBiJTiJoiCIXHgPkOwNYtBbT1eZbxDUYAWs7CApJ3-YSDG-Z1dffl3Cdcp2x513js2QJhg7pnQZoiZ92pvhMyIwcpBZFArgi-vBJLQEmkehVJc5eSvaXRMOY_kwGEH8gZdRGuU" />
+                    <div class="absolute inset-0 border-[20px] border-surface pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 right-margin-desktop animate-bounce hidden md:block">
+            <span class="material-symbols-outlined text-deep-amethyst">arrow_downward</span>
+        </div>
+    </header>
+
+    <!-- About Me -->
+    <section class="py-section-gap px-margin-desktop max-w-container-max mx-auto bg-white" id="about">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+            <div class="md:col-span-5 reveal-up">
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 text-[160px] font-bold text-lavender-mist/50 z-0">ICH</div>
+                    <img class="w-full aspect-square object-cover relative z-10" data-alt="Elegant academic workspace"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjzOtNHu6ft_cHdTcDXrUrefa5H4CNFWiFMNWkoRawItiD7mjbfSRcsl63A7VlYHFOOhcawyRzvdc1ujOlGUdS4GBKLIuPY6d4Ckb9XPKcWBJtxViFGoG6ByFJL-kER1ZAeut_7bO-DdM_QWUBkrbxKB0_0RCTSSHtI7vkGBjuefRbsdTDSHi1xA6sSUNSFElkdVk0B42l6WqQggkYEwxIOY9dIEhjbyH-JsL5-m2mVajHSRkcSrq0fOnhKs17mxbpgQPTY1OWl_E" />
+                </div>
+            </div>
+            <div class="md:col-span-6 md:col-start-7 reveal-up" style="transition-delay: 300ms;">
+                <span class="font-label-caps text-label-caps text-deep-amethyst mb-4 block">FILOSOFÍA & FORMACIÓN</span>
+                <h2 class="font-headline-xl text-headline-xl text-ink mb-8">Sabiduría Académica, Visión Creadora.</h2>
+                <div class="space-y-6 font-body-md text-body-md text-on-surface-variant">
+                    <p>Desde la <strong>Universidad Católica de Manizales</strong> hasta la <strong>LMU Munich</strong>,
+                        mi trayectoria ha sido una búsqueda constante de la verdad a través del comportamiento humano y
+                        los datos.</p>
+                    <p>Me identifico con los arquetipos del <em>Sabio</em> y el <em>Creador</em>. Mi enfoque no se
+                        limita a diseñar pantallas; se trata de estructurar conocimiento que impulse decisiones de
+                        negocio basadas en evidencia sólida y empatía real.</p>
+                    <p>Como académica, mi pasión reside en democratizar el conocimiento del diseño centrado en el
+                        usuario, transformando la teoría en herramientas prácticas para el mundo del e-commerce y el
+                        marketing digital.</p>
+                </div>
+                <div class="mt-10 grid grid-cols-2 gap-8 border-t border-outline/10 pt-10">
+                    <div>
+                        <h4 class="font-bold text-ink">Educación</h4>
+                        <p class="text-sm">Magister en Negocios Internacionales - LMU</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-ink">Investigación</h4>
+                        <p class="text-sm">PhD Candidate en Interacción Humano-Computadora</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Bento Grid -->
+    <section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+        <div class="text-center mb-24 reveal-up">
+            <span class="font-label-caps text-label-caps text-deep-amethyst mb-4 block">EXPERTISE</span>
+            <h2 class="font-headline-xl text-headline-xl text-ink">Servicios de Consultoría Senior</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-gutter h-auto md:h-[800px] reveal-up">
+            <!-- Prototyping -->
+            <div
+                class="md:col-span-2 md:row-span-1 bg-deep-amethyst text-white p-10 flex flex-col justify-between hover:scale-[1.02] transition-transform">
+                <span class="material-symbols-outlined text-4xl" data-icon="layers">layers</span>
+                <div>
+                    <h3 class="font-headline-lg text-headline-lg mb-2">Prototipado de Alta Fidelidad</h3>
+                    <p class="text-white/80 font-body-md">Sistemas de diseño escalables y flujos interactivos que
+                        validan ideas antes del desarrollo.</p>
+                </div>
+            </div>
+            <!-- UX Writing -->
+            <div
+                class="md:col-span-1 bg-surface-container p-10 border border-outline/10 hover:bg-lavender-mist transition-colors">
+                <h3 class="font-bold mb-4">UX Writing</h3>
+                <p class="text-sm opacity-80">Narrativas claras y concisas que guían al usuario sin fricción.</p>
+            </div>
+            <!-- E-commerce -->
+            <div class="md:col-span-1 bg-white p-10 border border-outline/10 hover:shadow-lg transition-shadow">
+                <h3 class="font-bold mb-4">E-commerce Strategy</h3>
+                <p class="text-sm opacity-80">Optimización de embudos de conversión para mercados globales.</p>
+            </div>
+            <!-- Market Research -->
+            <div
+                class="md:col-span-1 md:row-span-1 bg-white p-10 border border-outline/10 flex flex-col justify-between hover:bg-surface-container transition-colors">
+                <h3 class="font-bold mb-4">Investigación de Mercados</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">La importancia de la investigación de
+                    mercados radica en que es una guía para tus decisiones empresariales, brindándote información sobre
+                    tu mercado, competidores, productos, marketing y tus clientes.</p>
+            </div>
+            <!-- Data Viz -->
+            <div
+                class="md:col-span-2 md:row-span-1 bg-lavender-mist p-10 flex gap-8 items-center border border-primary/10">
+                <div class="w-1/2">
+                    <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Visualización de Datos</h3>
+                    <p class="text-primary/70 text-sm">Transformando métricas complejas en insights accionables para
+                        stakeholders.</p>
+                </div>
+                <div class="w-1/2 flex items-end gap-2 h-32">
+                    <div class="w-4 h-1/2 bg-primary"></div>
+                    <div class="w-4 h-3/4 bg-primary/60"></div>
+                    <div class="w-4 h-full bg-primary/40"></div>
+                    <div class="w-4 h-2/3 bg-primary"></div>
+                </div>
+            </div>
+            <!-- Digital Marketing -->
+            <div class="md:col-span-1 bg-ink text-white p-10 flex flex-col justify-center text-center">
+                <span class="font-label-caps block mb-2">Social & Content</span>
+                <p class="text-xs uppercase tracking-widest opacity-60">Community Management & Growth</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="py-section-gap bg-surface-dim" id="portfolio">
+        <div class="px-margin-desktop max-w-container-max mx-auto">
+            <div class="flex justify-between items-end mb-16 reveal-up">
+                <div>
+                    <span class="font-label-caps text-label-caps text-deep-amethyst mb-4 block">PORTFOLIO</span>
+                    <h2 class="font-headline-xl text-headline-xl text-ink">Casos de Éxito</h2>
+                </div>
+                <a class="font-label-caps text-label-caps border-b-2 border-ink pb-1 hover:text-deep-amethyst hover:border-deep-amethyst transition-all"
+                    href="#">Explorar Todos</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter reveal-up">
+                <!-- Case 1 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-video bg-white overflow-hidden mb-8">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            data-alt="High-impact data visualization screen"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDToCyqYh0CMbl7qQX2r5pbHiuLfdoRF-cMliMUwz7IfAVqBSmT1lO54rRk3bh-sxwr-tVeZMSXK5b1l4oaa3bUVN-E1gtQa6C0MvOAxcoC8LAdXo9Uy1rMSK5xMORieUATRmdQwXFNzvh0sdes2v8s8XR7RF_cyqzOHtBVHl0IqHQDiZC3J8wkTuof-F3RXs8MbFXb99GxrYjj6zGT6oODykeU-9Xr8gEFNdy88X4dexMtKPJQiBlgSkPyspz307rbrrsEr86lQNw" />
+                    </div>
+                    <span class="text-sm font-bold text-deep-amethyst">ACADEMIA / RESEARCH</span>
+                    <h3 class="font-headline-lg text-headline-lg mt-2 mb-4 group-hover:underline underline-offset-8">
+                        Análisis de UX en Plataformas de E-learning Globales</h3>
+                    <p class="font-body-md text-on-surface-variant max-w-lg">Estudio cuantitativo sobre la retención de
+                        usuarios en entornos académicos internacionales, aplicando metodologías de la LMU Munich.</p>
+                </div>
+                <!-- Case 2 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-video bg-white overflow-hidden mb-8">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            data-alt="Sophisticated mobile e-commerce interface user testing"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN8mVka8huqEQS35xj-OK-aE3HOIO50AY0mwMhD-orah7MBlilNPQIB_uCg1uzKOYs_YW_W7L1ZeDWCmaUNcUnyqt3g0zRwThTOoAjzHyVoPijZdI5fb2agzY4fJ9skF4P8WaVakCueudwOy-ppRMO4cK2Wb3o9SdRCxuL316EHA4zeKxZmM4G471HHarB9H3cWYk6Sti8AGdubvy0mwyJkNBVMjFVJ3WTcOluY2-SighPuqBAyZZIXEpdD0HNZlu9VMKJPvoGIlc" />
+                    </div>
+                    <span class="text-sm font-bold text-deep-amethyst">E-COMMERCE / DESIGN</span>
+                    <h3 class="font-headline-lg text-headline-lg mt-2 mb-4 group-hover:underline underline-offset-8">
+                        Rediseño de Checkout para Retail de Lujo</h3>
+                    <p class="font-body-md text-on-surface-variant max-w-lg">Reducción del 24% en el abandono de carrito
+                        a través de investigación de usuarios y optimización de micro-interacciones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="methodology">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <div class="md:col-span-4 reveal-up">
+                <h2 class="font-headline-xl text-headline-xl text-ink sticky top-32">El Método de Investigación.</h2>
+            </div>
+            <div class="md:col-span-7 md:col-start-6 space-y-24 reveal-up">
+                <!-- Step 1 -->
+                <div class="border-b border-outline/10 pb-12">
+                    <span class="text-[64px] font-bold text-lavender-mist mb-4 block leading-none">01</span>
+                    <h3 class="font-headline-lg text-headline-lg mb-4 text-deep-amethyst">Descubrimiento Epistemológico
+                    </h3>
+                    <p class="font-body-md text-on-surface-variant">Iniciamos con una inmersión profunda en el contexto
+                        del problema, utilizando métodos cualitativos para entender las motivaciones subyacentes del
+                        usuario final.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="border-b border-outline/10 pb-12">
+                    <span class="text-[64px] font-bold text-lavender-mist mb-4 block leading-none">02</span>
+                    <h3 class="font-headline-lg text-headline-lg mb-4 text-deep-amethyst">Ideación & Arquitectura</h3>
+                    <p class="font-body-md text-on-surface-variant">Estructuramos la información basándonos en modelos
+                        mentales validados, creando una base sólida para la experiencia digital.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="border-b border-outline/10 pb-12">
+                    <span class="text-[64px] font-bold text-lavender-mist mb-4 block leading-none">03</span>
+                    <h3 class="font-headline-lg text-headline-lg mb-4 text-deep-amethyst">Validación & Refinamiento</h3>
+                    <p class="font-body-md text-on-surface-variant">Pruebas iterativas con usuarios reales y análisis de
+                        datos para asegurar que cada píxel y cada palabra cumplen su propósito comercial y académico.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="py-section-gap bg-ink text-white">
+        <div class="px-margin-desktop max-w-container-max mx-auto">
+            <h2 class="font-label-caps text-label-caps text-white/50 mb-12 text-center">TECNOLOGÍAS & HERRAMIENTAS</h2>
+            <div
+                class="flex flex-wrap justify-center gap-16 md:gap-32 opacity-40 hover:opacity-100 transition-opacity duration-500 grayscale brightness-200">
+                <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl">design_services</span>
+                    <span class="text-xs font-bold tracking-widest">FIGMA</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl">analytics</span>
+                    <span class="text-xs font-bold tracking-widest">SPSS</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl">database</span>
+                    <span class="text-xs font-bold tracking-widest">SQL</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl">code</span>
+                    <span class="text-xs font-bold tracking-widest">REACT</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl">monitoring</span>
+                    <span class="text-xs font-bold tracking-widest">MIX PANEL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-section-gap px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+        <div class="reveal-up">
+            <span class="font-label-caps text-label-caps text-deep-amethyst mb-4 block text-center">TESTIMONIOS</span>
+            <div class="flex transition-transform duration-1000 ease-in-out" id="testimonial-slider">
+                <div class="min-w-full flex flex-col items-center text-center px-12">
+                    <p class="font-display-lg text-headline-xl-mobile md:text-headline-xl text-ink italic mb-12">"Isabel
+                        transformó nuestra visión académica en un producto digital tangible y centrado en el humano. Su
+                        rigor es incomparable."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-surface-container-high"></div>
+                        <div class="text-left">
+                            <h4 class="font-bold text-ink">Dr. Alexander Müller</h4>
+                            <p class="text-sm opacity-60">Director de Investigación, LMU Munich</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-section-gap px-margin-desktop max-w-container-max mx-auto bg-white border-y border-outline/10">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-headline-xl text-headline-xl text-ink mb-16 text-center">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <!-- FAQ Item -->
+                <div class="border-b border-outline/20 group">
+                    <button class="w-full py-8 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                        <span
+                            class="font-headline-lg text-headline-lg text-on-surface-variant group-hover:text-ink transition-colors">¿Cómo
+                            integra la academia con la industria UX?</span>
+                        <span
+                            class="material-symbols-outlined text-primary transform transition-transform group-[.active]:rotate-45">add</span>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out faq-content">
+                        <p class="pb-8 font-body-md text-on-surface-variant">Utilizo metodologías de investigación
+                            científica validadas para resolver problemas prácticos de diseño. Esto garantiza que cada
+                            decisión de UI no sea solo estética, sino fundamentada en datos y comportamiento del usuario
+                            real.</p>
+                    </div>
+                </div>
+                <div class="border-b border-outline/20 group">
+                    <button class="w-full py-8 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                        <span
+                            class="font-headline-lg text-headline-lg text-on-surface-variant group-hover:text-ink transition-colors">¿Realiza
+                            mentorías para estudiantes de diseño?</span>
+                        <span
+                            class="material-symbols-outlined text-primary transform transition-transform group-[.active]:rotate-45">add</span>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out faq-content">
+                        <p class="pb-8 font-body-md text-on-surface-variant">Sí, como parte de mi compromiso académico,
+                            ofrezco sesiones de mentoría y workshops enfocados en investigación cualitativa y estrategia
+                            de producto para el mercado internacional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-section-gap px-margin-desktop max-w-container-max mx-auto text-center relative" id="contact">
+        <div class="reveal-up">
+            <h2 class="font-display-xl text-display-xl-mobile md:text-display-xl text-ink mb-12 leading-tight">¿Listo
+                para elevar <br /><span class="text-deep-amethyst italic">tu próximo proyecto?</span></h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-16">Ya sea una conferencia
+                académica, una consultoría estratégica o el desarrollo de un nuevo producto, estoy abierta a nuevas
+                colaboraciones.</p>
+            <a class="inline-flex items-center gap-4 bg-deep-amethyst text-white px-12 py-6 font-label-caps text-label-caps hover:bg-primary transition-all hover:gap-8 group"
+                href="mailto:hola@isabelhincapie.com">
+                Hablemos de tu visión
+                <span
+                    class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container dark:bg-surface-container-high w-full border-t border-outline/20 dark:border-outline-variant/20">
+        <div
+            class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-desktop py-section-gap max-w-container-max mx-auto">
+            <div class="md:col-span-5">
+                <span
+                    class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary mb-6 block">Isabel
+                    C. Hincapié</span>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-xs mb-8">© 2024 Isabel Cristina
+                    Hincapié Hernández. Senior UX Researcher & Academic.</p>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="font-label-caps text-label-caps text-primary mb-6">EXPLORA</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-deep-amethyst underline-offset-4 hover:underline transition-all"
+                            href="#">Research</a></li>
+                    <li><a class="text-on-surface-variant hover:text-deep-amethyst underline-offset-4 hover:underline transition-all"
+                            href="#">Portfolio</a></li>
+                    <li><a class="text-on-surface-variant hover:text-deep-amethyst underline-offset-4 hover:underline transition-all"
+                            href="#">Teaching</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <h4 class="font-label-caps text-label-caps text-primary mb-6">CONECTA</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-deep-amethyst underline-offset-4 hover:underline transition-all"
+                            href="#">LinkedIn</a></li>
+                    <li><a class="text-on-surface-variant hover:text-deep-amethyst underline-offset-4 hover:underline transition-all"
+                            href="#">Google Scholar</a></li>
+                    <li><a class="text-on-surface-variant hover:text-deep-amethyst underline-offset-4 hover:underline transition-all"
+                            href="#">ResearchGate</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-3">
+                <h4 class="font-label-caps text-label-caps text-primary mb-6">SUIZA / COLOMBIA</h4>
+                <p class="text-sm text-on-surface-variant mb-4 italic">"Investigando el futuro de la interacción digital
+                    desde una perspectiva global."</p>
+                <div class="flex gap-4">
+                    <span class="w-8 h-[1px] bg-outline mt-2"></span>
+                    <p class="text-xs font-bold tracking-widest text-primary uppercase">Editorial Design System v1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const container = button.parentElement;
+            const content = container.querySelector('.faq-content');
+            const isActive = container.classList.contains('active');
+
+            // Close all others
+            document.querySelectorAll('.group').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-content').style.maxHeight = '0';
+            });
+
+            if (!isActive) {
+                container.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+
+        // Horizontal Parallax Micro-interaction for images
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('img[data-alt]').forEach(img => {
+                const speed = 0.05;
+                const rect = img.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const yPos = -(scrolled * speed);
+                    img.style.transform = `translateY(${yPos}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
